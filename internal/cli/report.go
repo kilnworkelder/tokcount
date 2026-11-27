@@ -87,15 +87,15 @@ func writeHuman(w io.Writer, c *tokcount.Counter, inputs []input, usages []tokco
 
 	if len(inputs) == 1 {
 		u := usages[0]
-		fmt.Fprintf(tw, "%s: %s tokens, %s chars, %s bytes\n",
+		_, _ = fmt.Fprintf(tw, "%s: %s tokens, %s chars, %s bytes\n",
 			inputs[0].name, commas(u.Tokens), commas(u.Chars), commas(u.Bytes))
-		fmt.Fprintf(tw, "model: %s (%s%s)\n", c.Model.ID, c.Encoding, approxSuffix(c.Approx))
+		_, _ = fmt.Fprintf(tw, "model: %s (%s%s)\n", c.Model.ID, c.Encoding, approxSuffix(c.Approx))
 		if withCost {
-			fmt.Fprintf(tw, "input cost: %s\n", money(u.InputCostUSD))
+			_, _ = fmt.Fprintf(tw, "input cost: %s\n", money(u.InputCostUSD))
 			if u.OutputTokens > 0 {
-				fmt.Fprintf(tw, "output cost (%s tokens): %s\n", commas(u.OutputTokens), money(u.OutputCostUSD))
+				_, _ = fmt.Fprintf(tw, "output cost (%s tokens): %s\n", commas(u.OutputTokens), money(u.OutputCostUSD))
 			}
-			fmt.Fprintf(tw, "total cost: %s\n", money(u.TotalCostUSD))
+			_, _ = fmt.Fprintf(tw, "total cost: %s\n", money(u.TotalCostUSD))
 		}
 		return tw.Flush()
 	}
@@ -110,32 +110,32 @@ func writeHuman(w io.Writer, c *tokcount.Counter, inputs []input, usages []tokco
 		total.TotalCostUSD += u.TotalCostUSD
 	}
 	if withCost {
-		fmt.Fprintln(tw, "file\ttokens\tchars\tbytes\tinput cost")
+		_, _ = fmt.Fprintln(tw, "file\ttokens\tchars\tbytes\tinput cost")
 	} else {
-		fmt.Fprintln(tw, "file\ttokens\tchars\tbytes")
+		_, _ = fmt.Fprintln(tw, "file\ttokens\tchars\tbytes")
 	}
 	for i, u := range usages {
 		if withCost {
-			fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n", inputs[i].name,
+			_, _ = fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n", inputs[i].name,
 				commas(u.Tokens), commas(u.Chars), commas(u.Bytes), money(u.InputCostUSD))
 		} else {
-			fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", inputs[i].name,
+			_, _ = fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", inputs[i].name,
 				commas(u.Tokens), commas(u.Chars), commas(u.Bytes))
 		}
 	}
 	if withCost {
-		fmt.Fprintf(tw, "total\t%s\t%s\t%s\t%s\n",
+		_, _ = fmt.Fprintf(tw, "total\t%s\t%s\t%s\t%s\n",
 			commas(total.Tokens), commas(total.Chars), commas(total.Bytes), money(total.InputCostUSD))
 	} else {
-		fmt.Fprintf(tw, "total\t%s\t%s\t%s\n",
+		_, _ = fmt.Fprintf(tw, "total\t%s\t%s\t%s\n",
 			commas(total.Tokens), commas(total.Chars), commas(total.Bytes))
 	}
 	if err := tw.Flush(); err != nil {
 		return err
 	}
 	if withCost && total.OutputTokens > 0 {
-		fmt.Fprintf(w, "output cost (%s tokens): %s\n", commas(total.OutputTokens), money(total.OutputCostUSD))
-		fmt.Fprintf(w, "total with output: %s\n", money(total.TotalCostUSD))
+		_, _ = fmt.Fprintf(w, "output cost (%s tokens): %s\n", commas(total.OutputTokens), money(total.OutputCostUSD))
+		_, _ = fmt.Fprintf(w, "total with output: %s\n", money(total.TotalCostUSD))
 	}
 	return nil
 }

@@ -16,7 +16,7 @@ func newModelsCmd() *cobra.Command {
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			tw := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
-			fmt.Fprintln(tw, "model\tencoding\tinput $/1M\toutput $/1M\tnote")
+			_, _ = fmt.Fprintln(tw, "model\tencoding\tinput $/1M\toutput $/1M\tnote")
 			for _, m := range tokcount.Models() {
 				note := m.Note
 				if m.Approx {
@@ -26,7 +26,7 @@ func newModelsCmd() *cobra.Command {
 						note = "approximate tokenizer"
 					}
 				}
-				fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n",
+				_, _ = fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n",
 					m.ID, m.Encoding, price(m.InputPerM), price(m.OutputPerM), note)
 			}
 			return tw.Flush()
@@ -42,7 +42,7 @@ func newEncodingsCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			tw := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
 			for _, e := range tokcount.Encodings() {
-				fmt.Fprintf(tw, "%s\t%s\n", e.Name, e.Description)
+				_, _ = fmt.Fprintf(tw, "%s\t%s\n", e.Name, e.Description)
 			}
 			return tw.Flush()
 		},
@@ -55,7 +55,7 @@ func newVersionCmd() *cobra.Command {
 		Short: "Print version information",
 		Args:  cobra.NoArgs,
 		Run: func(cmd *cobra.Command, _ []string) {
-			fmt.Fprintf(cmd.OutOrStdout(), "tokcount %s (commit %s, built %s)\n",
+			_, _ = fmt.Fprintf(cmd.OutOrStdout(), "tokcount %s (commit %s, built %s)\n",
 				build.Version, build.Commit, build.Date)
 		},
 	}
