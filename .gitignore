@@ -1,0 +1,11 @@
+# Binaries
+/dist/
+/tokcount
+/tokcount.exe
+*.exe
+*.test
+*.out
+
+# Editors
+.idea/
+.vscode/

@@ -1,0 +1,77 @@
+version: 2
+
+project_name: tokcount
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: tokcount
+    main: ./cmd/tokcount
+    binary: tokcount
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    files:
+      - README.md
+      - LICENSE
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  prerelease: auto
+
+# Uncomment after creating github.com/kilnworkelder/homebrew-tap and
+# github.com/kilnworkelder/scoop-bucket, and adding the matching repository tokens.
+#
+# brews:
+#   - repository:
+#       owner: kilnworkelder
+#       name: homebrew-tap
+#       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+#     directory: Formula
+#     homepage: "https://github.com/kilnworkelder/tokcount"
+#     description: "Offline token counts and cost estimates for LLMs"
+#     license: "MIT"
+#     install: |
+#       bin.install "tokcount"
+#
+# scoops:
+#   - repository:
+#       owner: kilnworkelder
+#       name: scoop-bucket
+#       token: "{{ .Env.SCOOP_BUCKET_GITHUB_TOKEN }}"
+#     homepage: "https://github.com/kilnworkelder/tokcount"
+#     description: "Offline token counts and cost estimates for LLMs"
+#     license: "MIT"
